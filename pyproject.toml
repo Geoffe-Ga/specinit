@@ -36,6 +36,11 @@ dependencies = [
     "rich>=13.0.0",
     "pydantic>=2.0.0",
     "requests>=2.31.0",
+    # Security floors for packages that the ones above pull in
+    "starlette>=1.0.1",  # CVE-2026-48710
+    "anyio>=4.14.2",  # CVE-2026-63374
+    "certifi>=2026.10.18",  # CVE-2026-144304
+    "cryptography>=46.0.7; sys_platform == 'linux'",  # CVE-2026-39892 (via keyring)
 ]
 
 [project.optional-dependencies]
@@ -66,6 +71,7 @@ dev = [
     # World-class quality tools (Issue #86)
     "bandit[toml]>=1.7.0",  # Security linting
     "safety>=3.0.0",  # Dependency security scanning
+    "cryptography>=46.0.7",  # CVE-2026-39892 (via safety)
     "interrogate>=1.5.0",  # Docstring coverage
     "pydocstyle[toml]>=6.3.0",  # Docstring style (Google convention)
     "darglint>=1.8.0",  # Docstring-code consistency

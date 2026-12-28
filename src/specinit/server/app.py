@@ -29,6 +29,8 @@ from specinit.storage.config import ConfigManager
 
 logger = logging.getLogger(__name__)
 
+FRONTEND_NOT_BUILT_MESSAGE = "Frontend not built. Run 'npm run build' in the frontend directory."
+
 app = FastAPI(title="SpecInit", description="AI-powered project initialization")
 
 # CORS for development
@@ -469,6 +471,6 @@ async def serve_frontend() -> FileResponse:
     """Serve the frontend index.html."""
     frontend_dir = Path(__file__).parent.parent.parent.parent / "frontend" / "dist"
     index_path = frontend_dir / "index.html"
-    if index_path.exists():
-        return FileResponse(index_path)
-    return FileResponse(Path(__file__).parent / "fallback.html")
+    if not index_path.exists():
+        raise HTTPException(status_code=404, detail=FRONTEND_NOT_BUILT_MESSAGE)
+    return FileResponse(index_path)
