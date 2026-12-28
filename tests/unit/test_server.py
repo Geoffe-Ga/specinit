@@ -271,19 +271,32 @@ class TestCostEstimate:
 class TestServeFrontend:
     """Tests for / endpoint."""
 
-    def test_serve_frontend_fallback(self, client):
-        """Should serve fallback when frontend not built."""
-        with patch("specinit.server.app.Path") as mock_path:
-            # Make frontend dir not exist
-            mock_instance = MagicMock()
-            mock_instance.exists.return_value = False
-            mock_path.return_value = mock_instance
+    @pytest.fixture
+    def frontend_dist(self, tmp_path, monkeypatch):
+        """Point the server at a temporary project root and return its frontend/dist path."""
+        monkeypatch.setattr(
+            "specinit.server.app.__file__",
+            str(tmp_path / "src" / "specinit" / "server" / "app.py"),
+        )
+        return tmp_path / "frontend" / "dist"
 
-            # The endpoint will try to serve index.html which won't exist
-            # This is expected behavior - it will return 404 or serve fallback
-            response = client.get("/")
-            # We just verify it doesn't crash
-            assert response.status_code in (200, 404)
+    @pytest.mark.usefixtures("frontend_dist")
+    def test_serve_frontend_not_built(self, client):
+        """Should answer 404 with build instructions when the frontend isn't built."""
+        response = client.get("/")
+
+        assert response.status_code == 404
+        assert "Frontend not built" in response.json()["detail"]
+
+    def test_serve_frontend_built(self, client, frontend_dist):
+        """Should serve index.html once the frontend is built."""
+        frontend_dist.mkdir(parents=True)
+        (frontend_dist / "index.html").write_text("<h1>SpecInit</h1>")
+
+        response = client.get("/")
+
+        assert response.status_code == 200
+        assert response.text == "<h1>SpecInit</h1>"
 
 
 class TestWebSocketJSONParsing:
