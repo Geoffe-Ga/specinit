@@ -31,8 +31,8 @@
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
     "@vitejs/plugin-react": "^4.2.1",
-    "@vitest/coverage-v8": "1.6.1",
-    "@vitest/ui": "1.6.1",
+    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/ui": "4.1.12",
     "autoprefixer": "^10.4.17",
     "dependency-cruiser": "17.3.6",
     "eslint": "^8.56.0",
@@ -47,7 +47,7 @@
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3",
-    "vite": "^5.1.0",
-    "vitest": "1.6.1"
+    "vite": "^6.4.6",
+    "vitest": "4.1.12"
   }
 }
